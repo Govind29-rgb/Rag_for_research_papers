@@ -1,10 +1,10 @@
 [project]
 name = "rag-researchpapers"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG assistant for research papers"
 readme = "README.md"
 authors = [
-    { name = "Govind", email = "your_email@example.com" }
+    { name = "Govind" }
 ]
 requires-python = ">=3.11"
 dependencies = [
