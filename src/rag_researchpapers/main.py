@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 import time
 from dotenv import load_dotenv
@@ -11,10 +12,10 @@ load_dotenv()
 if not os.environ.get("GOOGLE_API_KEY"):
     raise RuntimeError("GOOGLE_API_KEY is missing. Add it to the project .env file.")
 
-PDF_PATHS = [
-    r"C:\Users\govin\OneDrive\Desktop\Internship\papers\1101.5041v1.pdf",
-    r"C:\Users\govin\OneDrive\Desktop\chotta files\Parameter_estimation_data_compression_and_stochast.pdf",
-]
+# PDFs to index are passed on the command line
+PDF_PATHS = sys.argv[1:]
+if not PDF_PATHS:
+    raise SystemExit("Usage: python src/rag_researchpapers/main.py paper1.pdf [paper2.pdf ...]")
 
 text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
